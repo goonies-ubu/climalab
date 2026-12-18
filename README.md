@@ -27,6 +27,10 @@ la actividad se guarda solo en el navegador y el propio alumno puede descargarla
 - **Autores:** Silvia Díaz-de la Fuente y José Manuel Galán.
 - **Grupo de investigación:** GOONIES-UBU, Universidad de Burgos.
 
+## Cómo citar
+Díaz-de la Fuente, S. y Galán, J. M. (2026). *Climalab: climogramas de España* (versión 0.4)
+[aplicación web]. https://goonies-ubu.github.io/climalab/
+
 ## Fuentes y atribuciones
 - **Datos climáticos:** Agencia Estatal de Meteorología (AEMET), AEMET OpenData. Las medias
   mensuales 1991-2020 de las 65 estaciones las ha calculado el proyecto a partir de esos datos.
