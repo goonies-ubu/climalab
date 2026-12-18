@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Climalab · Climogramas de España</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Climalab <span>climogramas de España</span></h1>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" id="tab-inicio" aria-controls="modo-inicio" aria-selected="true" data-modo="inicio" class="activa">Inicio</button>
+      <button role="tab" id="tab-aprende" aria-controls="modo-aprende" aria-selected="false" data-modo="aprende" tabindex="-1">Aprende</button>
+      <button role="tab" id="tab-construye" aria-controls="modo-construye" aria-selected="false" data-modo="construye" tabindex="-1">1 · Construye</button>
+      <button role="tab" id="tab-lee" aria-controls="modo-lee" aria-selected="false" data-modo="lee" tabindex="-1">2 · Lee</button>
+      <button role="tab" id="tab-compara" aria-controls="modo-compara" aria-selected="false" data-modo="compara" tabindex="-1">3 · Compara</button>
+      <button role="tab" id="tab-donde" aria-controls="modo-donde" aria-selected="false" data-modo="donde" tabindex="-1">4 · ¿Dónde estoy?</button>
+      <button role="tab" id="tab-localidad" aria-controls="modo-localidad" aria-selected="false" data-modo="localidad" tabindex="-1">5 · Mi localidad</button>
+    </nav>
+    <details class="registro" id="barra-registro">
+      <summary id="reg-resumen">Registro: sin código</summary>
+      <div class="registro-cuerpo">
+        <label>Código de participante: <input id="reg-codigo" size="10" maxlength="20" placeholder="p. ej. K7Q2" autocomplete="off"></label>
+        <button id="reg-guardar" class="sec">Usar este código</button>
+        <span id="reg-total" class="pequeno"></span>
+        <button id="reg-descargar" class="sec">Descargar mi registro</button>
+        <button id="reg-borrar" class="sec">Borrar</button>
+        <span id="reg-aviso" class="reg-aviso" role="status" aria-live="polite"></span>
+        <details class="pequeno"><summary>¿Qué se guarda?</summary>
+          Solo si escribes un código, se guardan tus respuestas en Climalab (modo, estación consultada, fecha y hora,
+          respuesta y si es correcta) junto con el código que te ha dado tu docente. No se guarda tu nombre ni tu ubicación.
+          Todo queda en este navegador y no se envía a ningún sitio. El código hay que escribirlo cada vez que abres Climalab.
+          Al terminar, descarga el archivo y súbelo a Moodle si participas en el estudio. Como tu docente puede saber
+          qué código es el tuyo, estos datos no son anónimos sino <em>seudonimizados</em>: en la hoja de información
+          del estudio se explica quién puede relacionarlos contigo. Si usas un ordenador compartido, pulsa «Borrar» al acabar.</details>
+      </div>
+    </details>
+  </header>
+
+  <main>
+    <p id="aviso-estudio" class="aviso-estudio oculto">Edición para el estudio: algunas estaciones están reservadas para las pruebas y no aparecen en esta versión.</p>
+    <!-- INICIO -->
+    <section id="modo-inicio" role="tabpanel" aria-labelledby="tab-inicio" class="modo activo">
+      <h2>¿Qué es un climograma?</h2>
+      <p>Un climograma resume el clima de un lugar en un solo gráfico: las <strong>barras azules</strong> son la
+        precipitación media de cada mes (mm) y la <strong>línea naranja</strong> la temperatura media (°C).
+        Se dibuja con la escala de Gaussen: <strong>1 °C equivale a 2 mm</strong>, de modo que cuando la barra
+        queda por debajo de la línea el mes es <strong>seco</strong> (P ≤ 2T).</p>
+      <div id="cg-inicio" class="cg-caja"></div>
+      <p><button data-ir="aprende">Empieza por «Aprende»: el climograma explicado paso a paso →</button></p>
+      <h3>Cinco modos para practicar</h3>
+      <ol class="lista-modos">
+        <li><strong>Construye</strong>: dibuja un climograma a partir de una tabla de datos.</li>
+        <li><strong>Lee</strong>: interpreta un climograma paso a paso, como en el comentario de clase.</li>
+        <li><strong>Compara</strong>: dos climogramas con la misma escala para aislar un factor (altitud, continentalidad, relieve).</li>
+        <li><strong>¿Dónde estoy?</strong>: sitúa en el mapa un climograma misterioso y explica por qué.</li>
+        <li><strong>Mi localidad</strong>: el climograma de tu zona y una plantilla para llevarlo a un aula de Primaria.</li>
+      </ol>
+      <p class="fuente">Datos: AEMET OpenData, medias mensuales 1991-2020 de <span id="n-estaciones"></span> estaciones
+        (cálculo propio). Clasificación escolar según los apuntes de la asignatura; clasificación de Köppen según
+        los criterios de AEMET (Chazarra et al., 2024).</p>
+    </section>
+
+    <!-- APRENDE -->
+    <section id="modo-aprende" role="tabpanel" aria-labelledby="tab-aprende" class="modo">
+      <h2>Aprende: el climograma paso a paso</h2>
+      <div class="aprende-pasos" id="ap-puntos"></div>
+      <div class="aprende">
+        <div>
+          <div id="cg-aprende" class="cg-caja"></div>
+          <div id="ap-morph" class="morph">
+            <div id="ap-factores">
+              <button data-f="continentalidad">Continentalidad</button>
+              <button data-f="altitud" class="sec">Altitud</button>
+              <button data-f="latitud" class="sec">Latitud</button>
+            </div>
+            <input id="ap-rango" type="range" min="0" max="100" value="0" aria-label="Transición entre las dos estaciones">
+            <div class="extremos"><span id="ap-ext-a"></span><span id="ap-ext-b"></span></div>
+            <p id="ap-morph-datos"></p>
+          </div>
+        </div>
+        <div class="aprende-texto">
+          <h3 id="ap-titulo"></h3>
+          <p id="ap-texto"></p>
+          <button id="ap-boton" class="sec"></button>
+          <p><button id="ap-ant" class="sec">← Anterior</button> <button id="ap-sig">Siguiente →</button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUYE -->
+    <section id="modo-construye" role="tabpanel" aria-labelledby="tab-construye" class="modo">
+      <h2>1 · Construye un climograma</h2>
+      <p>Estación: <strong id="cons-nombre"></strong> <button id="cons-otra" class="sec">Otra estación</button></p>
+      <div class="paso" id="cons-paso1">
+        <h3>Paso 1 · Las escalas</h3>
+        <p>Si el eje de temperatura llega hasta <strong><span id="cons-tmax"></span> °C</strong>, ¿hasta cuántos mm
+          debe llegar el eje de precipitación?</p>
+        <input id="cons-pmax" type="number" min="0" step="5"> mm <button id="cons-esc">Comprobar</button>
+        <div class="feedback" id="cons-fb1" aria-live="polite"></div>
+      </div>
+      <div class="paso oculto" id="cons-paso2">
+        <h3>Paso 2 · Dibuja</h3>
+        <div class="desliza"><table class="tabla-datos" id="cons-tabla"></table></div>
+        <p>Elige qué dibujas y haz clic en el gráfico, en la columna de cada mes, a la altura del valor:</p>
+        <div class="selector">
+          <label><input type="radio" name="cons-capa" value="P" checked> Barras de precipitación</label>
+          <label><input type="radio" name="cons-capa" value="T"> Puntos de temperatura</label>
+        </div>
+        <div id="cg-cons" class="cg-caja"></div>
+        <details class="teclado"><summary>Prefiero escribir los valores con el teclado</summary>
+          <div class="desliza"><table class="tabla-datos" id="cons-teclado"></table></div></details>
+        <button id="cons-comprobar">Comprobar el dibujo</button> <button id="cons-borrar" class="sec">Borrar</button>
+        <div class="feedback" id="cons-fb2" aria-live="polite"></div>
+        <div id="cg-cons-ref" class="cg-caja oculto"></div>
+      </div>
+      <div class="paso oculto" id="cons-paso3">
+        <h3>Paso 3 · Los meses secos</h3>
+        <p>Marca los meses secos (barra por debajo de la línea):</p>
+        <div id="cons-meses" class="botones-meses"></div>
+        <button id="cons-secos">Comprobar</button>
+        <div class="feedback" id="cons-fb3" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- LEE -->
+    <section id="modo-lee" role="tabpanel" aria-labelledby="tab-lee" class="modo">
+      <h2>2 · Lee un climograma</h2>
+      <p><label>Estación: <select id="lee-sel"></select></label> <button id="lee-azar" class="sec">Al azar</button></p>
+      <div id="cg-lee" class="cg-caja"></div>
+      <form id="lee-form" class="preguntas" autocomplete="off">
+        <fieldset><legend>Temperaturas</legend>
+          <label>Temperatura del mes más cálido (°C): <input name="tc" type="number" step="0.1"></label>
+          <label>Temperatura del mes más frío (°C): <input name="tf" type="number" step="0.1"></label>
+          <label>Amplitud térmica (°C): <input name="amp" type="number" step="0.1"></label>
+        </fieldset>
+        <fieldset><legend>Precipitaciones</legend>
+          <label>Precipitación anual aproximada (mm): <input name="pa" type="number" step="10"></label>
+          <label>Número de meses secos: <input name="secos" type="number" min="0" max="12"></label>
+          <label>Estación del año más lluviosa:
+            <select name="maxest"><option value="">—</option><option value="invierno">Invierno</option><option value="primavera">Primavera</option><option value="verano">Verano</option><option value="otono">Otoño</option></select></label>
+        </fieldset>
+        <fieldset><legend>Interpretación</legend>
+          <label>Tipo de clima: <select name="tipo" class="sel-tipos"></select></label>
+        </fieldset>
+        <button type="submit">Comprobar</button>
+      </form>
+      <div class="feedback" id="lee-fb" aria-live="polite"></div>
+    </section>
+
+    <!-- COMPARA -->
+    <section id="modo-compara" role="tabpanel" aria-labelledby="tab-compara" class="modo">
+      <h2>3 · Compara dos climogramas</h2>
+      <p>Para comparar dos climogramas hay que dibujarlos <strong>con la misma escala</strong>; si no, las diferencias engañan.</p>
+      <p><label>Pareja preparada: <select id="comp-par"></select></label></p>
+      <p><label>A: <select id="comp-a"></select></label> <label>B: <select id="comp-b"></select></label></p>
+      <p class="explica" id="comp-pregunta"></p>
+      <div class="dos-col">
+        <div id="cg-comp-a" class="cg-caja"></div>
+        <div id="cg-comp-b" class="cg-caja"></div>
+      </div>
+      <button id="comp-ver" class="sec">Ver la explicación</button>
+      <div id="comp-tabla"></div>
+      <div class="feedback oculto" id="comp-fb" aria-live="polite"></div>
+    </section>
+
+    <!-- DÓNDE -->
+    <section id="modo-donde" role="tabpanel" aria-labelledby="tab-donde" class="modo">
+      <h2>4 · ¿Dónde estoy?</h2>
+      <p>Este climograma es de un lugar de España. Elige el tipo de clima, marca las pistas que usas y haz clic en el mapa donde crees que está.</p>
+      <div class="dos-col">
+        <div>
+          <div id="cg-donde" class="cg-caja"></div>
+          <label>Tipo de clima: <select id="donde-tipo" class="sel-tipos"></select></label>
+          <fieldset class="pistas"><legend>¿Qué pistas has usado? (no dan puntos: sirven para pensar)</legend>
+            <label><input type="checkbox" value="amp"> La amplitud térmica</label>
+            <label><input type="checkbox" value="pa"> La precipitación anual</label>
+            <label><input type="checkbox" value="secos"> Los meses secos</label>
+            <label><input type="checkbox" value="invierno"> El invierno (suave o frío)</label>
+            <label><input type="checkbox" value="max"> La estación más lluviosa</label>
+          </fieldset>
+        </div>
+        <div>
+          <div id="mapa-donde" class="mapa"></div>
+          <p><button id="donde-peninsula" class="sec">Ver la Península y Baleares</button> <button id="donde-canarias" class="sec">Ver Canarias</button></p>
+          <p class="pequeno" id="donde-clic">Haz clic en el mapa para colocar tu marca.</p>
+        </div>
+      </div>
+      <button id="donde-comprobar">Comprobar</button> <button id="donde-sig" class="sec">Siguiente climograma</button>
+      <span class="marcador">Puntos: <strong id="donde-puntos">0</strong></span>
+      <div class="feedback" id="donde-fb" aria-live="polite"></div>
+    </section>
+
+    <!-- MI LOCALIDAD -->
+    <section id="modo-localidad" role="tabpanel" aria-labelledby="tab-localidad" class="modo">
+      <h2>5 · Mi localidad → aula de Primaria</h2>
+      <p><label>Estación más cercana a tu localidad: <select id="loc-sel"></select></label>
+        <button id="loc-geo" class="sec">Usar mi ubicación</button></p>
+      <div id="cg-loc" class="cg-caja"></div>
+      <div id="loc-ficha" class="ficha"></div>
+      <h3>Plantilla de situación de aprendizaje</h3>
+      <form id="loc-form" class="plantilla">
+        <label>Ciclo: <select name="ciclo"><option>2.º ciclo (3.º-4.º)</option><option>3.er ciclo (5.º-6.º)</option></select></label>
+        <label>Título de la situación de aprendizaje <input name="titulo"></label>
+        <label>El clima de tu localidad explicado con tus palabras (qué rasgos tiene y por qué) <textarea name="explicacion" rows="3"></textarea></label>
+        <label>Reto o pregunta inicial para el alumnado <textarea name="reto" rows="2"></textarea></label>
+        <label>Objetivo: qué sabrá hacer el alumnado al terminar (un desempeño que se pueda observar) <textarea name="objetivo" rows="2"></textarea></label>
+        <label>Saberes básicos (Conocimiento del Medio, bloque C) <textarea name="saberes" rows="2"></textarea></label>
+        <label>Actividades (secuencia) <textarea name="actividades" rows="4"></textarea></label>
+        <label>Materiales y recursos <textarea name="materiales" rows="2"></textarea></label>
+        <label>Evaluación (criterios e instrumentos) <textarea name="evaluacion" rows="3"></textarea></label>
+        <label>Atención a la diversidad <textarea name="diversidad" rows="2"></textarea></label>
+      </form>
+      <button id="loc-descargar">Descargar la ficha (texto)</button>
+      <button id="loc-svg" class="sec">Descargar el climograma (SVG)</button>
+      <button id="loc-imprimir" class="sec">Imprimir</button>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Climalab · prototipo v0.3 · Datos: AEMET (se permite la reproducción citando la fuente); medias 1991-2020 calculadas por el proyecto.
+      Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>.</p>
+    <details class="creditos"><summary>Créditos de las fotos</summary><ul id="creditos-fotos"></ul></details>
+  </footer>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="js/registro.js"></script>
+  <script src="js/clima.js"></script>
+  <script src="js/climograma.js"></script>
+  <script src="js/aprende.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

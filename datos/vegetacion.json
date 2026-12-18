@@ -1,0 +1,198 @@
+{
+ "nota": "Especies según los apuntes de la asignatura (T1, Bloque II). Las fotos van en img/vegetacion/ con su autor y licencia; si falta la foto se muestra solo el texto.",
+ "tipos": {
+  "Templado húmedo (oceánico)": {
+   "region": "Región eurosiberiana: bosque caducifolio (de frondosas)",
+   "especies": [
+    {
+     "nombre": "Roble carvallo",
+     "cientifico": "Quercus robur",
+     "texto": "Exigente en humedad; no soporta temperaturas extremas. Partes bajas de montañas de Galicia y occidente asturiano.",
+     "foto": "img/vegetacion/roble-carvallo.jpg",
+     "autor": "Dominicus Johannes Bergsma",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Solitaire_eik_(Quercus_robur)_in_een_imponerend_landschap._Locatie,_natuurgebied_Delleboersterheide_%E2%80%93_Catspoele_01.jpg"
+    },
+    {
+     "nombre": "Haya",
+     "cientifico": "Fagus sylvatica",
+     "texto": "Necesita gran humedad ambiental y tolera mejor el frío. Entre 800 y 1.500 m, de Lugo al Pirineo oriental.",
+     "foto": "img/vegetacion/haya.jpg",
+     "autor": "Bouke ten Cate",
+     "licencia": "CC BY 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Old-growth_beech_forest_(Fagus_sylvatica)_-_Parco_Nazionale_d%27Abruzzo,_Lazio_e_Molise.jpg"
+    },
+    {
+     "nombre": "Roble rebollo",
+     "cientifico": "Quercus pyrenaica",
+     "texto": "Más resistente a la sequía y al frío: zonas de transición del interior.",
+     "foto": "img/vegetacion/roble-rebollo.jpg",
+     "autor": "BotaFlo",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Quercus_pyrenaica_Helette_Tela_Botanica_img_000840279O.jpg"
+    }
+   ]
+  },
+  "Mediterráneo marítimo": {
+   "region": "Región mediterránea: bosque esclerófilo (hoja perenne y dura)",
+   "especies": [
+    {
+     "nombre": "Encina",
+     "cientifico": "Quercus ilex",
+     "texto": "El árbol más característico del clima mediterráneo; soporta la sequía estival.",
+     "foto": "img/vegetacion/encina.jpg",
+     "autor": "Basotxerri",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Montes_de_Vitoria_-_Quercus_ilex_01.jpg"
+    },
+    {
+     "nombre": "Alcornoque",
+     "cientifico": "Quercus suber",
+     "texto": "Como la encina, pero con corteza de corcho; necesita suelos silíceos, inviernos suaves y más humedad.",
+     "foto": "img/vegetacion/alcornoque.jpg",
+     "autor": "Basotxerri",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Sierra_de_Aracena_-_Quercus_suber_01.jpg"
+    },
+    {
+     "nombre": "Pino carrasco",
+     "cientifico": "Pinus halepensis",
+     "texto": "Resistente a la sequía; costas mediterráneas.",
+     "foto": "img/vegetacion/pino-carrasco.jpg",
+     "autor": "Christian Ferrer",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Pinus_halepensis,_Castries,_H%C3%A9rault_01.jpg"
+    }
+   ]
+  },
+  "Mediterráneo continental": {
+   "region": "Región mediterránea: encinares, sabinares y pinares",
+   "especies": [
+    {
+     "nombre": "Encina",
+     "cientifico": "Quercus ilex",
+     "texto": "Domina el interior peninsular; la variedad del interior está más adaptada al frío.",
+     "foto": "img/vegetacion/encina.jpg",
+     "autor": "Basotxerri",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Montes_de_Vitoria_-_Quercus_ilex_01.jpg"
+    },
+    {
+     "nombre": "Sabina albar",
+     "cientifico": "Juniperus thurifera",
+     "texto": "Sustituye a la encina donde el clima es extremadamente continental: parameras del interior.",
+     "foto": "img/vegetacion/sabina-albar.jpg",
+     "autor": "Luis Fernández García",
+     "licencia": "CC BY-SA 2.1 es",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Juniperus-thurifera-01.jpg"
+    },
+    {
+     "nombre": "Pino piñonero",
+     "cientifico": "Pinus pinea",
+     "texto": "Suelos arenosos del interior y de la costa.",
+     "foto": "img/vegetacion/pino-pinonero.jpg",
+     "autor": "Livioandronico2013",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Pinus_pinea_and_ruins_on_Palatine_Hill.jpg"
+    }
+   ]
+  },
+  "Seco o árido": {
+   "region": "Degradación del clima mediterráneo: la aridez impide el bosque",
+   "especies": [
+    {
+     "nombre": "Palmito",
+     "cientifico": "Chamaerops humilis",
+     "texto": "Matorral de espinares y palmitos del sureste.",
+     "foto": "img/vegetacion/palmito.jpg",
+     "autor": "Hans Hillewaert",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Chamaerops_humilis_(fruits).jpg"
+    },
+    {
+     "nombre": "Esparto",
+     "cientifico": "Stipa tenacissima",
+     "texto": "Estepas de gramíneas en las zonas más secas.",
+     "foto": "img/vegetacion/esparto.jpg",
+     "autor": "Krzysztof Ziarnek, Kenraiz",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Stipa_tenacissima_kz10.jpg"
+    }
+   ]
+  },
+  "Alta montaña": {
+   "region": "Vegetación en pisos según la altitud",
+   "especies": [
+    {
+     "nombre": "Abeto",
+     "cientifico": "Abies alba",
+     "texto": "Piso montano húmedo del Pirineo.",
+     "foto": "img/vegetacion/abeto.jpg",
+     "autor": "Agnieszka Kwiecień, Nova",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Abies_alba_Jod%C5%82a_pospolita_2024-05-26_01.jpg"
+    },
+    {
+     "nombre": "Pino negro",
+     "cientifico": "Pinus uncinata",
+     "texto": "Piso subalpino del Pirineo (1.600-2.300 m).",
+     "foto": "img/vegetacion/pino-negro.jpg",
+     "autor": "Alfonso San Miguel",
+     "licencia": "CC BY 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Pinus_uncinata_Ordesa.jpg"
+    },
+    {
+     "nombre": "Prados alpinos y piornales",
+     "cientifico": "",
+     "texto": "Por encima del bosque: prados de alta montaña y matorral de piornos y enebros.",
+     "foto": "img/vegetacion/prados-alpinos-y-piornales.jpg",
+     "autor": "Nachosan",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Piornal_circo_de_gredos_01.jpg"
+    }
+   ]
+  },
+  "Subtropical (Canarias)": {
+   "region": "Región macaronésica, en pisos según la altitud",
+   "especies": [
+    {
+     "nombre": "Cardón",
+     "cientifico": "Euphorbia canariensis",
+     "texto": "Piso basal (hasta 300-500 m): matorral adaptado a la aridez.",
+     "foto": "img/vegetacion/cardon.jpg",
+     "autor": "Cayambe",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Euphorbia_canariensis_Tenerife_2012.jpg"
+    },
+    {
+     "nombre": "Drago",
+     "cientifico": "Dracaena draco",
+     "texto": "Zona de transición del piso basal.",
+     "foto": "img/vegetacion/drago.jpg",
+     "autor": "H. Zell",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Los_Dragos_Gemelos_-_Bre%C3%B1a_Alta_-_La_Palma_01.jpg"
+    },
+    {
+     "nombre": "Laurisilva",
+     "cientifico": "",
+     "texto": "Piso montano húmedo (500-1.300 m) en las vertientes norte, gracias al mar de nubes del alisio.",
+     "foto": "img/vegetacion/laurisilva.jpg",
+     "autor": "Dietmar Rabich",
+     "licencia": "CC BY-SA 4.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Ribeiro_Frio_(Madeira,_Portugal),_Levada_zur_Forellenzucht_--_2025_--_1510.jpg"
+    },
+    {
+     "nombre": "Pino canario",
+     "cientifico": "Pinus canariensis",
+     "texto": "Piso de pinar (1.200-2.000 m), resistente al fuego.",
+     "foto": "img/vegetacion/pino-canario.jpg",
+     "autor": "Luc Viatour",
+     "licencia": "CC BY-SA 3.0",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Caldera_de_Taburiente_La_Palma.jpg",
+     "web": "www.lucnix.be"
+    }
+   ]
+  }
+ }
+}
