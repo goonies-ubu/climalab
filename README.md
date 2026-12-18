@@ -1,7 +1,8 @@
 # Climalab
 
-Web para construir, leer e interpretar climogramas de España, pensada para la asignatura
-*Fundamentos de Geografía e Historia en Educación Primaria*. Versión 0.4 (prototipo).
+Web para construir, leer e interpretar climogramas de España, pensada para la formación de futuros
+maestros y maestras de Educación Primaria en España (asignatura *Fundamentos de Geografía e Historia
+en Educación Primaria*). Versión 0.4 (prototipo).
 
 **Pruébala:** https://goonies-ubu.github.io/climalab/
 
