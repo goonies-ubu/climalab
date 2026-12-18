@@ -398,7 +398,8 @@
       return '<option value="' + i + '">' + esc(POR_ID[x.a].nombre) + ' / ' + esc(POR_ID[x.b].nombre) + '</option>'; }).join('');
     $('#comp-a').value = PARES[0].a; $('#comp-b').value = PARES[0].b; $('#comp-par').value = '0';
     $('#lee-sel').value = '2422'; $('#loc-sel').value = '2422';
-    Aprende.iniciar(EST, mostrar);
+    // En la edición para el estudio, el mapa de tipos de Aprende no muestra las estaciones reservadas.
+    Aprende.iniciar(EST, mostrar, { vegetacion: htmlVegetacion, mapa: disponibles() });
     $$('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { mostrar(b.dataset.ir); }); });
     inicio(); consNueva(); leeMostrar(); locMostrar(); compMostrar();
     $$('.pestanas button').forEach(function (b) { b.addEventListener('click', function () { mostrar(b.dataset.modo); }); });
@@ -448,7 +449,7 @@
     $('#reg-borrar').addEventListener('click', function () {
       if (confirm('¿Borrar el registro y el código de este navegador?')) { Registro.borrar(); $('#reg-aviso').textContent = ''; estadoReg(); }
     });
-    if (ESTUDIO) $('#aviso-estudio').classList.remove('oculto');
+    if (ESTUDIO) { $('#aviso-estudio').classList.remove('oculto'); $('#info-docentes').classList.add('oculto'); }
     function desdeHash() {
       var h = location.hash.replace('#', '');
       if (['inicio', 'aprende', 'construye', 'lee', 'compara', 'donde', 'localidad'].indexOf(h) >= 0) mostrar(h);

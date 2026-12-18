@@ -1,12 +1,13 @@
 # Climalab
 
 Web para construir, leer e interpretar climogramas de España, pensada para la asignatura
-*Fundamentos de Geografía e Historia en Educación Primaria*. Versión 0.3 (prototipo).
+*Fundamentos de Geografía e Historia en Educación Primaria*. Versión 0.4 (prototipo).
 
 **Pruébala:** https://goonies-ubu.github.io/climalab/
 
 ## Qué incluye
-- **Aprende**: explicación animada del climograma en 7 pasos.
+- **Inicio**: portada con presentación, autoría y cómo citar.
+- **Aprende**: explicación animada del climograma en 8 pasos.
 - **Práctica** en 5 modos: Construye, Lee, Compara, ¿Dónde estoy? y Mi localidad.
 - Cálculo de meses secos (criterio de Gaussen), clasificación de Köppen según AEMET (2024) y
   tipos de clima de España, con la vegetación característica de cada uno.

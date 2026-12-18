@@ -43,24 +43,71 @@
     <p id="aviso-estudio" class="aviso-estudio oculto">Edición para el estudio: algunas estaciones están reservadas para las pruebas y no aparecen en esta versión.</p>
     <!-- INICIO -->
     <section id="modo-inicio" role="tabpanel" aria-labelledby="tab-inicio" class="modo activo">
-      <h2>¿Qué es un climograma?</h2>
+      <div class="portada">
+        <div>
+          <h2>Climalab: aprende a leer el clima de España en un climograma</h2>
+          <p class="entradilla">Climalab es un laboratorio web gratuito para <strong>construir, leer, comparar e interpretar
+            climogramas</strong> con datos reales de <span id="n-estaciones"></span> estaciones de España. Está pensado para
+            la formación de <strong>futuros maestros y maestras de Educación Primaria</strong>, y lo puede usar cualquier
+            docente o estudiante que quiera entender por qué el clima cambia de un lugar a otro.</p>
+          <p><button data-ir="aprende">Empezar por «Aprende» →</button>
+            <button data-ir="construye" class="sec">Ir directamente a practicar</button></p>
+        </div>
+        <div id="cg-inicio" class="cg-caja"></div>
+      </div>
+
+      <h3>¿Qué es un climograma?</h3>
       <p>Un climograma resume el clima de un lugar en un solo gráfico: las <strong>barras azules</strong> son la
         precipitación media de cada mes (mm) y la <strong>línea naranja</strong> la temperatura media (°C).
         Se dibuja con la escala de Gaussen: <strong>1 °C equivale a 2 mm</strong>, de modo que cuando la barra
         queda por debajo de la línea el mes es <strong>seco</strong> (P ≤ 2T).</p>
-      <div id="cg-inicio" class="cg-caja"></div>
-      <p><button data-ir="aprende">Empieza por «Aprende»: el climograma explicado paso a paso →</button></p>
-      <h3>Cinco modos para practicar</h3>
+
+      <h3>Qué aprenderás</h3>
+      <ul class="lista-objetivos">
+        <li>Construir un climograma con la escala correcta y detectar los meses secos.</li>
+        <li>Leer sus datos clave: temperatura media, amplitud térmica, precipitación anual y régimen de lluvias.</li>
+        <li>Reconocer los seis tipos de clima de España y su paisaje vegetal.</li>
+        <li>Explicar las diferencias entre lugares con los factores del clima: latitud, altitud, distancia al mar y relieve.</li>
+        <li>Llevar el clima de tu localidad a un aula de Primaria con una situación de aprendizaje.</li>
+      </ul>
+
+      <h3>Recorrido sugerido</h3>
       <ol class="lista-modos">
-        <li><strong>Construye</strong>: dibuja un climograma a partir de una tabla de datos.</li>
-        <li><strong>Lee</strong>: interpreta un climograma paso a paso, como en el comentario de clase.</li>
-        <li><strong>Compara</strong>: dos climogramas con la misma escala para aislar un factor (altitud, continentalidad, relieve).</li>
-        <li><strong>¿Dónde estoy?</strong>: sitúa en el mapa un climograma misterioso y explica por qué.</li>
-        <li><strong>Mi localidad</strong>: el climograma de tu zona y una plantilla para llevarlo a un aula de Primaria.</li>
+        <li><a href="#aprende"><strong>Aprende</strong></a>: el climograma explicado paso a paso y los climas de España (unos 10 minutos).</li>
+        <li><a href="#construye"><strong>Construye</strong></a>: dibuja un climograma a partir de una tabla de datos.</li>
+        <li><a href="#lee"><strong>Lee</strong></a>: interpreta un climograma, como en un comentario de clase.</li>
+        <li><a href="#compara"><strong>Compara</strong></a>: dos climogramas con la misma escala para aislar un factor.</li>
+        <li><a href="#donde"><strong>¿Dónde estoy?</strong></a>: sitúa en el mapa un climograma misterioso.</li>
+        <li><a href="#localidad"><strong>Mi localidad</strong></a>: el climograma de tu zona y una plantilla para llevarlo a Primaria.</li>
       </ol>
-      <p class="fuente">Datos: AEMET OpenData, medias mensuales 1991-2020 de <span id="n-estaciones"></span> estaciones
-        (cálculo propio). Clasificación escolar según los apuntes de la asignatura; clasificación de Köppen según
-        los criterios de AEMET (Chazarra et al., 2024).</p>
+      <p class="pequeno">Los modos son independientes: en clase se puede ir directamente al que se necesite.</p>
+
+      <details class="info-inicio" id="info-docentes">
+        <summary>Para docentes: datos, clasificación y uso en el aula</summary>
+        <ul>
+          <li><strong>Datos.</strong> Medias mensuales 1991-2020 calculadas por el proyecto a partir de las series de
+            AEMET OpenData (al menos 24 años válidos por mes; tres estaciones con serie parcial, marcadas).</li>
+          <li><strong>Clasificación.</strong> Seis tipos de clima de uso escolar (oceánico, mediterráneo marítimo y
+            continental, seco, alta montaña y Canarias) y, como referencia, la clasificación de Köppen con los
+            criterios de AEMET (Chazarra et al., 2024). Meses secos según Gaussen (P ≤ 2T).</li>
+          <li><strong>Sin instalación ni cuentas.</strong> Funciona en el navegador, también en tabletas y móviles. No
+            envía datos a ningún servidor.</li>
+          <li><strong>Registro opcional.</strong> Si el alumnado escribe un código, la web guarda sus respuestas en el
+            propio navegador y permite descargarlas en CSV, por ejemplo para entregarlas en Moodle.</li>
+          <li><strong>Currículo.</strong> Se relaciona con el área de Conocimiento del Medio Natural, Social y Cultural
+            de Primaria (bloque C, «Sociedades y territorios»).</li>
+        </ul>
+      </details>
+
+      <details class="info-inicio">
+        <summary>Autoría y cómo citar</summary>
+        <p>Climalab ha sido desarrollado por <strong>Silvia Díaz-de la Fuente</strong> y <strong>José Manuel Galán</strong>
+          (grupo GOONIES, Universidad de Burgos).</p>
+        <p class="cita">Díaz-de la Fuente, S. y Galán, J. M. (2026). <em>Climalab: climogramas de España</em>
+          (versión 0.4) [aplicación web]. Grupo GOONIES, Universidad de Burgos. https://goonies-ubu.github.io/climalab/</p>
+        <p class="pequeno">Datos: AEMET (se permite la reproducción citando la fuente). Mapas: © colaboradores de
+          OpenStreetMap. Fotos: Wikimedia Commons (ver «Créditos de las fotos» al pie de la página).</p>
+      </details>
     </section>
 
     <!-- APRENDE -->
@@ -70,6 +117,12 @@
       <div class="aprende">
         <div>
           <div id="cg-aprende" class="cg-caja"></div>
+          <div id="ap-tipos" class="ap-tipos" style="display:none">
+            <div id="ap-botones-tipos" class="ap-botones-tipos"></div>
+            <div id="ap-mapa" class="mapa ap-mapa" aria-label="Mapa de las estaciones de Climalab coloreadas por tipo de clima"></div>
+            <p><button type="button" id="ap-ver-pen" class="sec mini">Ver la Península y Baleares</button> <button type="button" id="ap-ver-can" class="sec mini">Ver Canarias</button></p>
+            <p class="pequeno">Colores orientativos. Toda clasificación simplifica: hay estaciones en el límite entre dos tipos, y el clima cambia de forma gradual de un lugar a otro.</p>
+          </div>
           <div id="ap-morph" class="morph">
             <div id="ap-factores">
               <button data-f="continentalidad">Continentalidad</button>
@@ -86,6 +139,7 @@
           <p id="ap-texto"></p>
           <button id="ap-boton" class="sec"></button>
           <p><button id="ap-ant" class="sec">← Anterior</button> <button id="ap-sig">Siguiente →</button></p>
+          <div id="ap-tipo-info" class="ap-tipo-info" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -220,7 +274,7 @@
   </main>
 
   <footer class="pie">
-    <p>Climalab · prototipo v0.3 · Datos: AEMET (se permite la reproducción citando la fuente); medias 1991-2020 calculadas por el proyecto.
+    <p>Climalab · prototipo v0.4 · Datos: AEMET (se permite la reproducción citando la fuente); medias 1991-2020 calculadas por el proyecto.
       Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>.</p>
     <details class="creditos"><summary>Créditos de las fotos</summary><ul id="creditos-fotos"></ul></details>
   </footer>
