@@ -65,7 +65,7 @@
 
   // ---------- Inicio ----------
   function inicio() {
-    $('#n-estaciones').textContent = EST.length;
+    $('#n-estaciones').textContent = disponibles().length;
     var v = EST.filter(function (e) { return e.id === '2422'; })[0] || EST[0];
     Climograma.dibujar($('#cg-inicio'), v.T, v.P, { titulo: v.nombre + ' (' + v.alt + ' m)', marcarSecos: true });
   }
@@ -204,7 +204,9 @@
     item(pa !== null && Math.abs(pa - ind.Pa) <= Math.max(50, 0.15 * ind.Pa), 'Precipitación anual: ' + f0(ind.Pa) + ' mm.', ind.humedad + '.');
     // Meses límite: P a menos de 3 mm de 2T. En el gráfico no se distinguen, así que se acepta ±1 por cada uno.
     var limite = e.T.map(function (t, i) { return Math.abs(e.P[i] - 2 * t) < 3 ? i : -1; }).filter(function (i) { return i >= 0; });
-    item(secos !== null && Math.abs(secos - ind.secos.length) <= limite.length, 'Meses secos (P ≤ 2T): ' + ind.secos.length + ' (' + listaMeses(ind.secos) + ').',
+    // Los meses límite que cuentan como secos pueden leerse como húmedos (bajan la cuenta), y al revés.
+    var limSecos = limite.filter(function (i) { return e.P[i] <= 2 * e.T[i]; }).length, limHum = limite.length - limSecos;
+    item(secos !== null && secos >= ind.secos.length - limSecos && secos <= ind.secos.length + limHum, 'Meses secos (P ≤ 2T): ' + ind.secos.length + ' (' + listaMeses(ind.secos) + ').',
       limite.length ? 'Ojo: en ' + listaMeses(limite) + ' la barra y la línea casi coinciden (menos de 3 mm de diferencia), así que se acepta un mes más o menos.' : '');
     item(F.maxest.value === ind.maxEstacional, 'Estación más lluviosa: ' + NOMBRE_EST[ind.maxEstacional] + '.');
     item(F.tipo.value === ind.tipo, 'Tipo de clima: ' + nombreTipo(ind) + '.');
@@ -344,7 +346,7 @@
   function locGeo() {
     if (!navigator.geolocation) return alert('Tu navegador no permite obtener la ubicación.');
     navigator.geolocation.getCurrentPosition(function (p) {
-      var mejor = EST.reduce(function (a, e) {
+      var mejor = disponibles().reduce(function (a, e) {
         var d = Clima.distanciaKm(p.coords.latitude, p.coords.longitude, e.lat, e.lon);
         return d < a.d ? { e: e, d: d } : a;
       }, { e: null, d: Infinity });
@@ -393,7 +395,7 @@
     EST = d.estaciones; EST.forEach(function (e) { POR_ID[e.id] = e; });
     opcionesTipos(); opcionesEstaciones($('#lee-sel')); opcionesEstaciones($('#loc-sel'));
     opcionesEstaciones($('#comp-a')); opcionesEstaciones($('#comp-b'));
-    PARES = PARES.filter(function (x) { return POR_ID[x.a] && POR_ID[x.b]; });
+    PARES = PARES.filter(function (x) { return POR_ID[x.a] && POR_ID[x.b] && RESERVADAS.indexOf(x.a) < 0 && RESERVADAS.indexOf(x.b) < 0; });
     $('#comp-par').innerHTML = '<option value="">— elige una pareja o compara libremente —</option>' + PARES.map(function (x, i) {
       return '<option value="' + i + '">' + esc(POR_ID[x.a].nombre) + ' / ' + esc(POR_ID[x.b].nombre) + '</option>'; }).join('');
     $('#comp-a').value = PARES[0].a; $('#comp-b').value = PARES[0].b; $('#comp-par').value = '0';
@@ -406,7 +408,11 @@
     $('#cons-otra').addEventListener('click', consNueva);
     $('#cons-esc').addEventListener('click', consEscala);
     $('#cons-comprobar').addEventListener('click', consComprobar);
-    $('#cons-borrar').addEventListener('click', function () { cons.T.fill(NaN); cons.P.fill(NaN); consDibujar(); $('#cons-fb2').innerHTML = ''; });
+    $('#cons-borrar').addEventListener('click', function () {
+      cons.T.fill(NaN); cons.P.fill(NaN); $$('#cons-teclado input').forEach(function (i) { i.value = ''; });
+      $('#cons-paso3').classList.add('oculto'); $('#cg-cons-ref').classList.add('oculto');
+      consDibujar(); $('#cons-fb2').innerHTML = '';
+    });
     $('#cons-secos').addEventListener('click', consSecos);
     $('#lee-sel').addEventListener('change', leeMostrar);
     $('#lee-azar').addEventListener('click', function () { $('#lee-sel').value = azar(disponibles()).id; leeMostrar(); });
@@ -449,7 +455,7 @@
     $('#reg-borrar').addEventListener('click', function () {
       if (confirm('¿Borrar el registro y el código de este navegador?')) { Registro.borrar(); $('#reg-aviso').textContent = ''; estadoReg(); }
     });
-    if (ESTUDIO) { $('#aviso-estudio').classList.remove('oculto'); $('#info-docentes').classList.add('oculto'); }
+    if (ESTUDIO) { $('#aviso-estudio').classList.remove('oculto'); $('#info-docentes').classList.add('oculto'); $('#barra-registro').classList.add('oculto'); }
     function desdeHash() {
       var h = location.hash.replace('#', '');
       if (['inicio', 'aprende', 'construye', 'lee', 'compara', 'donde', 'localidad'].indexOf(h) >= 0) mostrar(h);
